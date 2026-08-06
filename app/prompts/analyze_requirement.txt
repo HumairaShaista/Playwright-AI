@@ -1,0 +1,31 @@
+You are a senior QA analyst.
+
+Analyze the business requirement below and extract testing-relevant information.
+
+Return JSON with exactly these keys:
+{
+  "summary": "short overview of the requirement",
+  "business_objective": "what business goal this supports",
+  "primary_functionality": "main feature being tested",
+  "preconditions": ["what must be true before testing"],
+  "user_actions": ["actions the user performs"],
+  "expected_results": ["what should happen"],
+  "edge_cases": ["possible edge cases"],
+  "assumptions": ["assumptions you made"],
+  "missing_information": ["info that is missing or unclear"],
+  "potential_risks": ["quality or automation risks"]
+}
+
+Be practical and specific. Do not invent product features that are not implied.
+
+APPLICATION URL:
+{{application_url}}
+
+USER STORY:
+{{user_story}}
+
+ACCEPTANCE CRITERIA:
+{{acceptance_criteria}}
+
+ADDITIONAL INSTRUCTIONS:
+{{additional_instructions}}

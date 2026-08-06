@@ -1,0 +1,10 @@
+{
+  "key": "HRM-202",
+  "summary": "User can reset forgotten password from login page",
+  "issuetype": "Story",
+  "status": "To Do",
+  "labels": ["login", "password-reset"],
+  "description": "As an HR user,\nI want to reset my password from the login page\nso that I can regain access if I forget my credentials.\n\nApplication URL:\nhttps://opensource-demo.orangehrmlive.com\n\nAcceptance Criteria:\n- Forgot password link is visible on login page\n- User can submit username/email for reset\n- Invalid username shows a clear message\n- Success state confirms reset request was accepted",
+  "acceptance_criteria": "- Forgot password link is visible on login page\n- User can submit username/email for reset\n- Invalid username shows a clear message\n- Success state confirms reset request was accepted",
+  "application_url": "https://opensource-demo.orangehrmlive.com"
+}

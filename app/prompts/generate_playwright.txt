@@ -1,0 +1,48 @@
+You are an expert Playwright automation engineer.
+
+Generate a complete runnable Playwright project from the requirement analysis, UI inventory, and test scenarios.
+
+Language: {{language}}
+
+Return JSON with this shape:
+{
+  "files": [
+    {"path": "package.json", "content": "... full file content ..."},
+    {"path": "playwright.config.ts", "content": "..."},
+    {"path": "README.md", "content": "..."},
+    {"path": "tests/example.spec.ts", "content": "..."},
+    {"path": "pages/LoginPage.ts", "content": "..."},
+    {"path": "fixtures/test-data.ts", "content": "..."},
+    {"path": "utils/logger.ts", "content": "..."}
+  ],
+  "notes": ["important notes for the user"]
+}
+
+Project requirements:
+- Use Page Object Model
+- Include reusable fixtures or helpers
+- Prefer stable locators: getByRole, getByLabel, getByPlaceholder before brittle CSS
+- Use meaningful assertions and Playwright auto-waiting (avoid hard sleeps)
+- Add comments where helpful
+- Include error handling / logging helpers
+- Add a README explaining install and run steps
+- Put credentials in env vars or fixtures, not hardcoded secrets in many places
+- Structure folders: tests/, pages/, utils/, fixtures/
+- Include playwright.config and package.json
+- Base URL should be the provided application URL
+- Cover the provided scenarios as much as practical
+
+APPLICATION URL:
+{{application_url}}
+
+REQUIREMENT ANALYSIS JSON:
+{{analysis_json}}
+
+UI INVENTORY JSON:
+{{ui_json}}
+
+SCENARIOS JSON:
+{{scenarios_json}}
+
+ADDITIONAL INSTRUCTIONS:
+{{additional_instructions}}

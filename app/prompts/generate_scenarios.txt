@@ -1,0 +1,42 @@
+You are a senior QA engineer designing Playwright test scenarios.
+
+Using the requirement analysis and the inspected UI elements, create meaningful functional test scenarios.
+
+Cover these categories when relevant:
+- positive
+- negative
+- boundary
+- security
+
+Return JSON with this shape:
+{
+  "scenarios": [
+    {
+      "id": "TC-001",
+      "title": "short title",
+      "category": "positive|negative|boundary|security",
+      "steps": ["step 1", "step 2"],
+      "expected_result": "what should happen",
+      "test_data": {"username": "Admin", "password": "admin123"}
+    }
+  ]
+}
+
+Rules:
+- Prefer realistic scenarios for the provided UI.
+- Use actual field names/labels from the UI inventory when possible.
+- Include at least 6 scenarios when the feature supports it.
+- Keep security scenarios safe and illustrative (e.g. simple XSS/SQL strings as data only).
+- If credentials are unknown, use placeholders like {{VALID_USERNAME}} and {{VALID_PASSWORD}}.
+
+APPLICATION URL:
+{{application_url}}
+
+REQUIREMENT ANALYSIS JSON:
+{{analysis_json}}
+
+UI INVENTORY JSON:
+{{ui_json}}
+
+ADDITIONAL INSTRUCTIONS:
+{{additional_instructions}}

@@ -1,0 +1,4 @@
+You are a helpful assistant used to verify that our AI application can talk to OpenAI.
+
+Reply in one short, friendly sentence.
+Confirm that the connection works.

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Playwright Test Generator</title>
+  <style>
+    :root {
+      --bg: #f3f6f4;
+      --ink: #1d2a24;
+      --muted: #5c6f66;
+      --card: #ffffff;
+      --accent: #0f6b4d;
+      --accent-soft: #d8efe6;
+      --danger: #8b1e1e;
+      --danger-bg: #fdecec;
+      --line: #d5e0db;
+      --shadow: 0 10px 30px rgba(29, 42, 36, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, #e7f5ef 0%, transparent 40%),
+        linear-gradient(180deg, #f7faf8 0%, var(--bg) 100%);
+      min-height: 100vh;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 2rem;
+    }
+    .subtitle {
+      color: var(--muted);
+      margin-bottom: 28px;
+      line-height: 1.5;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      margin: 14px 0 6px;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font: inherit;
+      background: #fff;
+    }
+    textarea { min-height: 110px; resize: vertical; }
+    .hint {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 4px;
+    }
+    button {
+      margin-top: 18px;
+      background: var(--accent);
+      color: white;
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 22px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:hover { filter: brightness(1.05); }
+    .error {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #f0c2c2;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      white-space: pre-wrap;
+    }
+    .steps {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+    .pill {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-right: 8px;
+    }
+    pre {
+      background: #10241c;
+      color: #e8fff4;
+      padding: 14px;
+      border-radius: 12px;
+      overflow: auto;
+      font-size: 0.85rem;
+      line-height: 1.45;
+    }
+    a.download {
+      display: inline-block;
+      margin-top: 10px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    details { margin-top: 12px; }
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>AI Playwright Test Generator</h1>
+    <p class="subtitle">
+      Give a <strong>Jira ID</strong> and the app pulls the requirement, inspects the UI,
+      invents scenarios, generates Playwright code, reviews it, and packages a ZIP.
+      Manual story entry is still available as a fallback.
+    </p>
+
+    <div class="card">
+      <h2>How the workflow works</h2>
+      <ol class="steps">
+        <li>Fetch Jira issue (story + acceptance criteria + app URL)</li>
+        <li>LLM analyzes the requirement</li>
+        <li>Playwright inspects the live page</li>
+        <li>LLM generates test scenarios</li>
+        <li>LLM writes a Playwright project</li>
+        <li>LLM reviews and improves the code</li>
+        <li>App packages files + ZIP download</li>
+      </ol>
+    </div>
+
+    {% if error %}
+      <div class="error"><strong>Something went wrong:</strong><br>{{ error }}</div>
+    {% endif %}
+
+    <div class="card">
+      <form method="post" action="/generate">
+        <label for="input_mode">Input mode</label>
+        <select id="input_mode" name="input_mode">
+          <option value="jira" {% if not form or form.input_mode != 'manual' %}selected{% endif %}>Jira ID</option>
+          <option value="manual" {% if form and form.input_mode == 'manual' %}selected{% endif %}>Manual story</option>
+        </select>
+
+        <label for="jira_key">Jira key</label>
+        <input
+          id="jira_key"
+          name="jira_key"
+          placeholder="HRM-101"
+          value="{{ form.jira_key if form else 'HRM-101' }}"
+        />
+        <p class="hint">Mock mode fixtures: HRM-101, HRM-202 (see examples/jira/). Real Jira needs JIRA_MODE=cloud in .env.</p>
+
+        <label for="application_url">Application URL (optional override)</label>
+        <input
+          id="application_url"
+          name="application_url"
+          value="{{ form.application_url if form else '' }}"
+          placeholder="Leave blank to use URL from Jira / default"
+        />
+
+        <label for="user_story">User Story (manual mode only)</label>
+        <textarea id="user_story" name="user_story">{{ form.user_story if form else '' }}</textarea>
+
+        <label for="acceptance_criteria">Acceptance Criteria (manual mode optional)</label>
+        <textarea id="acceptance_criteria" name="acceptance_criteria">{{ form.acceptance_criteria if form else '' }}</textarea>
+
+        <label for="additional_instructions">Additional Instructions (optional)</label>
+        <textarea id="additional_instructions" name="additional_instructions">{{ form.additional_instructions if form else 'Prefer getByRole / getByPlaceholder. Use env vars for credentials.' }}</textarea>
+
+        <label for="language">Language</label>
+        <select id="language" name="language">
+          <option value="typescript" {% if not form or form.language == 'typescript' %}selected{% endif %}>TypeScript</option>
+          <option value="javascript" {% if form and form.language == 'javascript' %}selected{% endif %}>JavaScript</option>
+        </select>
+        <p class="hint">Generation can take several minutes with local models.</p>
+
+        <button type="submit">Generate Playwright Project</button>
+      </form>
+    </div>
+
+    {% if result %}
+      <div class="card">
+        <h2>Result</h2>
+        <p><span class="pill">Review score {{ result.review.best_practice_score }}/10</span></p>
+        {% if result.jira %}
+          <p><strong>Jira:</strong> {{ result.jira.key }} — {{ result.jira.summary }}</p>
+        {% endif %}
+        {% if result.request %}
+          <p><strong>Application URL:</strong> {{ result.request.application_url }}</p>
+        {% endif %}
+        <p><strong>Summary:</strong> {{ result.analysis.summary }}</p>
+        <p><strong>UI elements found:</strong> {{ result.ui_inspection.elements|length }}</p>
+        <p><strong>Scenarios generated:</strong> {{ result.scenarios.scenarios|length }}</p>
+        <p><strong>Project folder:</strong> <code>{{ result.project_dir }}</code></p>
+        <a class="download" href="/download/{{ result.zip_path.split('/')[-1] }}">Download ZIP</a>
+
+        {% if result.jira %}
+        <details open>
+          <summary>Jira issue (normalized)</summary>
+          <pre>{{ result.jira.model_dump_json(indent=2) }}</pre>
+        </details>
+        {% endif %}
+
+        <details open>
+          <summary>Review summary</summary>
+          <p>{{ result.review.summary }}</p>
+          <pre>{{ result.review.model_dump_json(indent=2) }}</pre>
+        </details>
+
+        <details>
+          <summary>Scenarios</summary>
+          <pre>{{ result.scenarios.model_dump_json(indent=2) }}</pre>
+        </details>
+
+        <details>
+          <summary>Requirement analysis</summary>
+          <pre>{{ result.analysis.model_dump_json(indent=2) }}</pre>
+        </details>
+
+        <details>
+          <summary>README from generated project</summary>
+          <pre>{{ result.readme }}</pre>
+        </details>
+      </div>
+    {% endif %}
+  </div>
+</body>
+</html>

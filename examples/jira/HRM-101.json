@@ -1,0 +1,10 @@
+{
+  "key": "HRM-101",
+  "summary": "HR administrator can log into OrangeHRM with valid credentials",
+  "issuetype": "Story",
+  "status": "To Do",
+  "labels": ["login", "smoke", "playwright"],
+  "description": "As an HR administrator,\nI should be able to log into the application using valid credentials\nso that I can access employee management features.\n\nApplication URL:\nhttps://opensource-demo.orangehrmlive.com\n\nAcceptance Criteria:\n- Username is mandatory\n- Password is mandatory\n- Invalid credentials display an error\n- Valid login redirects to dashboard",
+  "acceptance_criteria": "- Username is mandatory\n- Password is mandatory\n- Invalid credentials display an error\n- Valid login redirects to dashboard",
+  "application_url": "https://opensource-demo.orangehrmlive.com"
+}
